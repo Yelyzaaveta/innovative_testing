@@ -1,0 +1,54 @@
+package chnu.edu.inno.model;
+
+
+/*
+  @author   george
+  @project   inno
+  @class  Item
+  @version  1.0.0 
+  @since 27/09/2026 - 18.59
+*/
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+@Schema(description = "Item stored in the warehouse")
+public class Item {
+    @Id
+    @Schema(description = "MongoDB identifier, generated automatically", example = "665f1c2e9b1d4a3b8c7e1a10")
+    private String id;
+    @Schema(description = "Item name", example = "Milk")
+    private String name;
+    @Schema(description = "Item code", example = "000001")
+    private String code;
+    @Schema(description = "Quantity in stock", example = "1", minimum = "0")
+    private  int quantity;
+
+    public Item(String name, String code, int quantity) {
+        this.name = name;
+        this.code = code;
+        this.quantity = quantity;
+    }
+
+    @Override
+    public final boolean equals(Object o) {
+        if (!(o instanceof Item item)) return false;
+
+        return getId().equals(item.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return getId().hashCode();
+    }
+}
